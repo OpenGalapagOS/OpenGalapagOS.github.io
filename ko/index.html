@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GalapagOS: macOS와 iOS 앱을 위한 새로운 섬</title>
+<meta name="description" content="macOS와 iOS 앱이 딛고 서는 층을 XNU 위에 다시 쌓는 초기 단계의 오픈소스 프로젝트입니다. Apple Inc.와 관계없는 독립 프로젝트입니다.">
+<link rel="canonical" href="https://opengalapagos.github.io/ko/">
+<link rel="alternate" hreflang="en" href="https://opengalapagos.github.io/">
+<link rel="alternate" hreflang="ko" href="https://opengalapagos.github.io/ko/">
+<link rel="alternate" hreflang="x-default" href="https://opengalapagos.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GalapagOS: macOS와 iOS 앱을 위한 새로운 섬">
+<meta property="og:description" content="macOS와 iOS 앱이 딛고 서는 층을 XNU 위에 다시 쌓는 초기 단계의 오픈소스 프로젝트입니다. Apple Inc.와 관계없는 독립 프로젝트입니다.">
+<meta property="og:url" content="https://opengalapagos.github.io/ko/">
+<meta property="og:image" content="https://opengalapagos.github.io/assets/share-ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#07090f">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/logo-180.png" sizes="180x180" type="image/png">
+<link rel="preload" href="/assets/sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="fb" x1="0" y1="250" x2="0" y2="800" gradientUnits="userSpaceOnUse"><stop stop-color="#3f679f"/><stop offset="1" stop-color="#12214a"/></linearGradient>
+    <linearGradient id="fw" x1="0" y1="520" x2="0" y2="750" gradientUnits="userSpaceOnUse"><stop stop-color="#90a5c9"/><stop offset="1" stop-color="#4f669a"/></linearGradient>
+    <linearGradient id="fk" x1="0" y1="280" x2="0" y2="440" gradientUnits="userSpaceOnUse"><stop stop-color="#fffef8"/><stop offset="1" stop-color="#ffe3b0"/></linearGradient>
+    <linearGradient id="fj" x1="0" y1="420" x2="0" y2="500" gradientUnits="userSpaceOnUse"><stop stop-color="#ffcb7d"/><stop offset="1" stop-color="#e8984a"/></linearGradient>
+    <linearGradient id="fk2" x1="0" y1="280" x2="0" y2="440" gradientUnits="userSpaceOnUse"><stop stop-color="#ffd382"/><stop offset="1" stop-color="#ffb54e"/></linearGradient>
+    <linearGradient id="fj2" x1="0" y1="420" x2="0" y2="500" gradientUnits="userSpaceOnUse"><stop stop-color="#f5a04a"/><stop offset="1" stop-color="#d9772f"/></linearGradient>
+    <!-- the finch of the logo; "plain" has the beak that shows on white -->
+    <symbol id="finch" viewBox="118 240 765 567">
+      <path d="M330 640L158 742C138 756 140 784 164 790C236 806 320 790 400 740Z" fill="#14244f"/>
+      <path d="M684 430C752 416 818 418 858 434C832 486 766 506 692 496Z" fill="url(#fj)"/>
+      <path d="M672 280C774 284 852 340 874 432C816 420 750 424 680 440Z" fill="url(#fk)"/>
+      <path d="M226 706C300 560 420 476 474 366C508 292 556 250 622 250C706 250 756 314 756 390C756 452 738 482 744 540C754 694 650 800 498 800C384 800 278 780 226 706Z" fill="url(#fb)"/>
+      <path d="M214 728C290 598 394 520 490 520C576 520 606 582 584 640C552 722 432 760 214 728Z" fill="url(#fw)"/>
+      <circle cx="654" cy="362" r="31" fill="#fff"/>
+    </symbol>
+    <symbol id="finch-plain" viewBox="118 240 765 567">
+      <path d="M330 640L158 742C138 756 140 784 164 790C236 806 320 790 400 740Z" fill="#14244f"/>
+      <path d="M684 430C752 416 818 418 858 434C832 486 766 506 692 496Z" fill="url(#fj2)"/>
+      <path d="M672 280C774 284 852 340 874 432C816 420 750 424 680 440Z" fill="url(#fk2)"/>
+      <path d="M226 706C300 560 420 476 474 366C508 292 556 250 622 250C706 250 756 314 756 390C756 452 738 482 744 540C754 694 650 800 498 800C384 800 278 780 226 706Z" fill="url(#fb)"/>
+      <path d="M214 728C290 598 394 520 490 520C576 520 606 582 584 640C552 722 432 760 214 728Z" fill="url(#fw)"/>
+      <circle cx="654" cy="362" r="31" fill="#fff"/>
+    </symbol>
+    <symbol id="ghost" viewBox="118 240 765 567">
+      <path d="M330 640L158 742C138 756 140 784 164 790C236 806 320 790 400 740Z"/>
+      <path d="M684 430C752 416 818 418 858 434C832 486 766 506 692 496Z"/>
+      <path d="M672 280C774 284 852 340 874 432C816 420 750 424 680 440Z"/>
+      <path d="M226 706C300 560 420 476 474 366C508 292 556 250 622 250C706 250 756 314 756 390C756 452 738 482 744 540C754 694 650 800 498 800C384 800 278 780 226 706Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <nav aria-label="주 메뉴">
+    <a class="brand" href="/ko/"><img src="/assets/logo.svg" width="30" height="30" alt="">GalapagOS</a>
+    <a class="sect" href="#layers">구조</a>
+    <a class="sect" href="#windows">목표</a>
+    <a class="sect" href="#today">지금</a>
+    <a class="lang" href="/" lang="en" hreflang="en">English</a>
+    <a class="pill small" href="https://github.com/OpenGalapagOS">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>macOS와 iOS 앱을<br>위한 새로운 섬.</h1>
+    <p class="lead">GalapagOS는 앱이 딛고 서는 층을 Apple이 공개한 커널 XNU 위에 다시 쌓는 오픈소스 프로젝트입니다. 앱을 고치지 않고 Windows와 Linux에서 실행하는 것이 목표입니다.</p>
+    <p class="actions"><a class="pill" href="https://github.com/OpenGalapagOS/GalapagOS">GitHub에서 보기</a><a class="more" href="#today">지금 어디까지 왔나</a></p>
+    <p class="note">개발 초기입니다. 아직 앱은 실행되지 않습니다.<br>Apple과 관계없는 독립 프로젝트입니다.</p>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <div class="sun"></div>
+    <svg class="bird"><use href="#finch"/></svg>
+    <svg class="hill" viewBox="0 0 1440 200" preserveAspectRatio="none"><path d="M0 120C380 0 1060 0 1440 120V200H0Z"/></svg>
+  </div>
+</section>
+
+<section id="layers" class="layers">
+  <div class="layers-head wrap">
+    <h2>앱은 무엇을 딛고 설까요.</h2>
+    <p class="lead">모든 앱 아래에는 앱이 부르는 프레임워크, 프레임워크가 찾는 서비스, 그리고 커널이 있습니다. 소스가 공개된 것은 가져다 쓰고, 공개되지 않은 것은 새로 씁니다. 위에서부터 차례로 본 계획입니다.</p>
+  </div>
+  <ol>
+    <li class="layer l1">
+      <svg class="edge" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C300 10 520 70 800 40S1250 10 1440 50V90H0Z"/></svg>
+      <div class="wrap rise">
+        <h3>앱 프레임워크</h3>
+        <div><p>창, 버튼, 글자, 파일처럼 앱이 가장 먼저 부르는 것입니다. 그리기와 글자 배치는 AppKit에 함께 들어 있습니다.</p><ul><li><a href="https://github.com/OpenGalapagOS/darling-cocotron">AppKit<small>fork</small></a></li><li><a href="https://github.com/OpenGalapagOS/UIKit">UIKit<small>새로 씀</small></a></li><li><a href="https://github.com/OpenGalapagOS/OpenSwiftUI">OpenSwiftUI<small>fork</small></a></li><li><a href="https://github.com/OpenGalapagOS/Foundation">Foundation<small>공개 소스와 새로 쓴 것</small></a></li></ul></div>
+      </div>
+    </li>
+    <li class="layer l2">
+      <svg class="edge" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C260 70 560 10 860 34S1280 74 1440 28V90H0Z"/></svg>
+      <div class="wrap rise">
+        <h3>그래픽과 미디어</h3>
+        <div><p>GPU, 그림 파일, 소리와 영상입니다. Indium이 Metal의 자리를 맡아 Vulkan으로 그립니다.</p><ul><li><a href="https://github.com/OpenGalapagOS/Indium">Indium<small>fork</small></a></li><li><a href="https://github.com/OpenGalapagOS/CoreImage">CoreImage<small>새로 씀</small></a></li><li><a href="https://github.com/OpenGalapagOS/AVFoundation">AVFoundation<small>새로 씀</small></a></li></ul></div>
+      </div>
+    </li>
+    <li class="layer l3">
+      <svg class="edge" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 56C340 20 620 66 900 50S1240 8 1440 40V90H0Z"/></svg>
+      <div class="wrap rise">
+        <h3>창 서버</h3>
+        <div><p>모든 창의 자리와 순서를 알고, 창마다의 그림을 바깥 컴퓨터로 넘깁니다.</p><ul><li><a href="https://github.com/OpenGalapagOS/WindowServer">WindowServer<small>새로 씀</small></a></li></ul></div>
+      </div>
+    </li>
+    <li class="layer l4">
+      <svg class="edge" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26C240 60 600 60 820 30S1260 30 1440 58V90H0Z"/></svg>
+      <div class="wrap rise">
+        <h3>시스템 서비스</h3>
+        <div><p>뒤에서 도는 것을 켜고, 설정과 클립보드를 맡고, 어떤 앱이 어떤 파일을 여는지 압니다.</p><ul><li><a href="https://github.com/OpenGalapagOS/launchd">launchd<small>공개 소스와 새로 쓴 것</small></a></li><li><a href="https://github.com/OpenGalapagOS/CoreServices">CoreServices<small>공개 소스와 새로 쓴 것</small></a></li></ul></div>
+      </div>
+    </li>
+    <li class="layer l5">
+      <svg class="edge" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C320 74 540 14 880 30S1300 66 1440 34V90H0Z"/></svg>
+      <div class="wrap rise">
+        <h3>바탕</h3>
+        <div><p>동적 링커, C 라이브러리, Objective-C 런타임입니다. 모든 프로그램이 여기서 시작합니다.</p><ul><li><a href="https://github.com/OpenGalapagOS/Libsystem">Libsystem<small>공개 소스와 새로 쓴 것</small></a></li></ul></div>
+      </div>
+    </li>
+    <li class="layer l6">
+      <svg class="edge" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C280 8 640 64 940 56S1290 22 1440 46V90H0Z"/></svg>
+      <div class="wrap rise">
+        <h3>XNU</h3>
+        <div><p>Apple이 공개한 소스로 만든 커널입니다. DSX가 컴퓨터의 프로세스 하나로 켭니다.</p></div>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section class="same">
+  <div class="wrap center rise">
+    <h2>새는 그대로, 섬만 새롭게.</h2>
+    <p class="lead">앱은 만들어질 때의 이름과 클래스 배치에 묶여 있습니다. 그래서 새로 쓴 부분은 바이너리 형태까지 똑같이 맞아야 합니다. 앱은 하나도 고치지 않는 것이 원칙입니다.</p>
+  </div>
+  <figure class="hop wrap" data-play>
+    <svg viewBox="0 0 1000 334" role="img" aria-label="같은 핀치가 한 섬에서 다른 섬으로 날아갑니다">
+      <path class="arc" d="M255 128C340 10 660 10 745 128"/>
+      <path class="isle a" d="M40 330C120 270 180 252 250 252S400 270 470 330Z"/>
+      <path class="isle b" d="M530 330C610 270 680 252 750 252S900 270 960 330Z"/>
+      <use class="ghost" href="#ghost" x="150" y="118" width="200" height="148"/>
+      <g class="flyer"><use href="#finch-plain" x="650" y="118" width="200" height="148"/></g>
+      <path class="isle a" d="M40 330C120 270 180 252 250 252S400 270 470 330Z"/>
+      <path class="isle b" d="M530 330C610 270 680 252 750 252S900 270 960 330Z"/>
+      <path class="sea" d="M0 330H1000"/>
+    </svg>
+    <figcaption><span>macOS</span><span>GalapagOS</span></figcaption>
+  </figure>
+</section>
+
+<section class="tiles">
+  <div class="wrap grid">
+    <article class="tile zero rise">
+      <p class="big">0</p>
+      <h3>안에 든 macOS 파일.</h3>
+      <p>macOS의 파일도, Apple의 SDK와 글꼴도 쓰지 않습니다. Apple이 공개한 소스는 받아서 쓰고, 저마다의 라이선스를 지킵니다.</p>
+    </article>
+    <article class="tile host rise">
+      <h3>어느 컴퓨터에서나 똑같이.</h3>
+      <p>GalapagOS는 바깥 컴퓨터를 직접 부르지 않습니다. 창, 소리, 네트워크, GPU는 DSX가 맡습니다.</p>
+      <svg viewBox="0 0 420 170" aria-hidden="true">
+        <rect class="box" x="10" y="18" width="164" height="134" rx="22"/><text x="92" y="92">GalapagOS</text>
+        <path class="wire" d="M174 85H246"/>
+        <rect class="box fill" x="246" y="18" width="164" height="134" rx="22"/><text class="inv" x="328" y="92">DSX</text>
+      </svg>
+    </article>
+    <article class="tile one rise">
+      <h3>한 번에 커널 하나.</h3>
+      <p>macOS, iPadOS, iOS가 함께 쓰는 XNU 한 버전에 맞춥니다. macOS 27의 커널은 아직 공개되지 않았습니다.</p>
+      <dl><div><dt>지금</dt><dd>macOS 26.5</dd></div><div><dt>목표</dt><dd>macOS 27</dd></div></dl>
+    </article>
+  </div>
+</section>
+
+<section id="windows" class="windows">
+  <div class="wrap center rise">
+    <h2>내 창들 사이에, 나란히.</h2>
+    <p class="lead">따로 오가는 두 번째 바탕화면이 없는 것을 목표로 합니다. 앱은 내 컴퓨터의 시작 메뉴에서 열리고, 앱의 창 하나하나가 내 바탕화면의 창이 됩니다.</p>
+  </div>
+  <figure class="wrap rise">
+    <div class="desk" role="img" aria-label="창 두 개가 떠 있는 바탕화면 그림. 하나는 GalapagOS에서 실행되는 앱의 창입니다">
+      <div class="win w1"><div class="bar"><b></b><i></i><i></i></div><div class="doc"><u></u><u></u><u></u><u></u><u></u></div></div>
+      <div class="win w2"><div class="bar"><b></b><i></i><i></i></div><div class="pic"><div class="sun"></div><svg class="bird"><use href="#finch"/></svg><svg class="hill" viewBox="0 0 1440 200" preserveAspectRatio="none"><path d="M0 120C380 0 1060 0 1440 120V200H0Z"/></svg></div></div>
+      <div class="shelf"><i></i><i></i><i class="on"></i><i></i></div>
+    </div>
+    <figcaption>목표를 그린 그림이며, 실제 화면이 아닙니다.</figcaption>
+  </figure>
+  <div class="wrap duo rise">
+    <p><strong>Windows와 Linux에서는</strong> <a href="https://github.com/thisisthepy/desktop-subsystem-for-everything">DSX</a>가 GalapagOS를 실행할 예정입니다. DSX는 별도의 프로젝트로, 가상 머신 없이 진짜 커널을 컴퓨터의 프로세스 하나로 켭니다.</p>
+    <p><strong>Mac에서는</strong> 그 Mac에 이미 있는 프레임워크를 쓸 예정이므로 GalapagOS가 필요하지 않습니다.</p>
+  </div>
+</section>
+
+<section id="today" class="today">
+  <div class="wrap">
+    <div class="rise">
+      <h2>아직 앱은 실행되지 않습니다.</h2>
+      <p class="lead">가장 아래층이 처음부터 끝까지 빌드됩니다. 다음은 그것을 실행하는 일이고, 그 위의 층이 뒤를 잇습니다.</p>
+    </div>
+    <ol class="steps">
+      <li class="done rise"><span>끝남</span><h3>소스</h3><p>공개된 소스마다 버전을 하나로 고정했고, 스크립트가 받아서 확인합니다.</p></li>
+      <li class="now rise"><span>지금</span><h3>바탕</h3><p>동적 링커, C 라이브러리, Objective-C 런타임이 x86_64용으로 끝까지 빌드됩니다. 실행해 본 것은 아직 없습니다.</p></li>
+      <li class="next rise"><span>다음</span><h3>첫 프로그램</h3><p>launchd와 Foundation 위에서 도는, 창이 없는 프로그램입니다.</p></li>
+      <li class="later rise"><span>나중</span><h3>창이 있는 macOS 앱</h3><p>AppKit, WindowServer, CoreServices를 만듭니다.</p></li>
+      <li class="later rise"><span>나중</span><h3>iOS 앱</h3><p>UIKit과 OpenSwiftUI를 만들고, x86 컴퓨터에서 ARM 코드를 실행할 길을 마련합니다.</p></li>
+      <li class="later rise"><span>마지막</span><h3>우리만의 데스크톱</h3><p>화면을 통째로 쓰고 싶은 사람을 위한 앱 목록, 막대, 파일 관리자입니다. 디자인은 직접 합니다.</p></li>
+    </ol>
+    <p class="asof">2026년 12월 30일 기준입니다.</p>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap center rise">
+    <img src="/assets/logo.svg" width="148" height="148" alt="GalapagOS 로고: 섬에 앉은 핀치">
+    <h2>모두 열어 두고 만듭니다.</h2>
+    <p class="lead">부품마다 레포가 따로 있습니다. 여기서 새로 쓴 것은 Apache-2.0이고, fork한 것은 원본의 라이선스를 그대로 지킵니다.</p>
+    <p class="actions"><a class="pill" href="https://github.com/OpenGalapagOS">GitHub의 OpenGalapagOS</a><a class="more" href="https://github.com/thisisthepy/desktop-subsystem-for-everything">DSX 알아보기</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>GalapagOS는 독립 구현입니다. Apple Inc.와 제휴하거나 그 보증, 후원을 받지 않습니다.</strong></p>
+    <p>Apple, Mac, macOS, iOS, iPadOS는 미국과 그 밖의 나라에 등록된 Apple Inc.의 상표입니다. iOS는 미국과 그 밖의 나라에서 Cisco의 상표이거나 등록 상표이며, 라이선스를 받아 쓰입니다. Windows는 Microsoft 그룹의 상표입니다. Linux는 미국과 그 밖의 나라에서 Linus Torvalds의 등록 상표입니다. 여기서는 GalapagOS가 무엇과 호환되는지 말하는 데만 씁니다.</p>
+    <p>이 페이지와 그림은 Apache-2.0입니다. 글꼴은 SIL Open Font License 1.1인 Pretendard로 만들었습니다.</p>
+    <p class="foot-links"><a href="https://github.com/OpenGalapagOS">GitHub</a><a href="https://github.com/OpenGalapagOS/OpenGalapagOS.github.io">이 페이지의 소스</a><a href="/assets/OFL.txt">글꼴 라이선스</a><a href="/" lang="en">English</a></p>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

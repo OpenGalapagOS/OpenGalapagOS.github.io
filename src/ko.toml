@@ -1,0 +1,119 @@
+lang = "ko"
+path = "/ko/"
+other_lang = "en"
+other_path = "/"
+other_name = "English"
+title = "GalapagOS: macOS와 iOS 앱을 위한 새로운 섬"
+description = "macOS와 iOS 앱이 딛고 서는 층을 XNU 위에 다시 쌓는 초기 단계의 오픈소스 프로젝트입니다. Apple Inc.와 관계없는 독립 프로젝트입니다."
+skip = "본문으로 건너뛰기"
+nav_label = "주 메뉴"
+nav_layers = "구조"
+nav_goal = "목표"
+nav_today = "지금"
+logo_alt = "GalapagOS 로고: 섬에 앉은 핀치"
+
+hero_h = "macOS와 iOS 앱을<br>위한 새로운 섬."
+hero_p = "GalapagOS는 앱이 딛고 서는 층을 Apple이 공개한 커널 XNU 위에 다시 쌓는 오픈소스 프로젝트입니다. 앱을 고치지 않고 Windows와 Linux에서 실행하는 것이 목표입니다."
+hero_cta = "GitHub에서 보기"
+hero_more = "지금 어디까지 왔나"
+hero_note = "개발 초기입니다. 아직 앱은 실행되지 않습니다.<br>Apple과 관계없는 독립 프로젝트입니다."
+
+layers_h = "앱은 무엇을 딛고 설까요."
+layers_p = "모든 앱 아래에는 앱이 부르는 프레임워크, 프레임워크가 찾는 서비스, 그리고 커널이 있습니다. 소스가 공개된 것은 가져다 쓰고, 공개되지 않은 것은 새로 씁니다. 위에서부터 차례로 본 계획입니다."
+
+same_h = "새는 그대로, 섬만 새롭게."
+same_p = "앱은 만들어질 때의 이름과 클래스 배치에 묶여 있습니다. 그래서 새로 쓴 부분은 바이너리 형태까지 똑같이 맞아야 합니다. 앱은 하나도 고치지 않는 것이 원칙입니다."
+same_alt = "같은 핀치가 한 섬에서 다른 섬으로 날아갑니다"
+
+zero_h = "안에 든 macOS 파일."
+zero_p = "macOS의 파일도, Apple의 SDK와 글꼴도 쓰지 않습니다. Apple이 공개한 소스는 받아서 쓰고, 저마다의 라이선스를 지킵니다."
+host_h = "어느 컴퓨터에서나 똑같이."
+host_p = "GalapagOS는 바깥 컴퓨터를 직접 부르지 않습니다. 창, 소리, 네트워크, GPU는 DSX가 맡습니다."
+one_h = "한 번에 커널 하나."
+one_p = "macOS, iPadOS, iOS가 함께 쓰는 XNU 한 버전에 맞춥니다. macOS 27의 커널은 아직 공개되지 않았습니다."
+one_now = "지금"
+one_goal = "목표"
+
+win_h = "내 창들 사이에, 나란히."
+win_p = "따로 오가는 두 번째 바탕화면이 없는 것을 목표로 합니다. 앱은 내 컴퓨터의 시작 메뉴에서 열리고, 앱의 창 하나하나가 내 바탕화면의 창이 됩니다."
+win_alt = "창 두 개가 떠 있는 바탕화면 그림. 하나는 GalapagOS에서 실행되는 앱의 창입니다"
+win_cap = "목표를 그린 그림이며, 실제 화면이 아닙니다."
+win_a = "<strong>Windows와 Linux에서는</strong> <a href=\"https://github.com/thisisthepy/desktop-subsystem-for-everything\">DSX</a>가 GalapagOS를 실행할 예정입니다. DSX는 별도의 프로젝트로, 가상 머신 없이 진짜 커널을 컴퓨터의 프로세스 하나로 켭니다."
+win_b = "<strong>Mac에서는</strong> 그 Mac에 이미 있는 프레임워크를 쓸 예정이므로 GalapagOS가 필요하지 않습니다."
+
+today_h = "아직 앱은 실행되지 않습니다."
+today_p = "가장 아래층이 처음부터 끝까지 빌드됩니다. 다음은 그것을 실행하는 일이고, 그 위의 층이 뒤를 잇습니다."
+today_asof = "2026년 12월 30일 기준입니다."
+
+end_h = "모두 열어 두고 만듭니다."
+end_p = "부품마다 레포가 따로 있습니다. 여기서 새로 쓴 것은 Apache-2.0이고, fork한 것은 원본의 라이선스를 그대로 지킵니다."
+end_cta = "GitHub의 OpenGalapagOS"
+end_more = "DSX 알아보기"
+
+foot_ind = "GalapagOS는 독립 구현입니다. Apple Inc.와 제휴하거나 그 보증, 후원을 받지 않습니다."
+foot_marks = "Apple, Mac, macOS, iOS, iPadOS는 미국과 그 밖의 나라에 등록된 Apple Inc.의 상표입니다. iOS는 미국과 그 밖의 나라에서 Cisco의 상표이거나 등록 상표이며, 라이선스를 받아 쓰입니다. Windows는 Microsoft 그룹의 상표입니다. Linux는 미국과 그 밖의 나라에서 Linus Torvalds의 등록 상표입니다. 여기서는 GalapagOS가 무엇과 호환되는지 말하는 데만 씁니다."
+foot_lic = "이 페이지와 그림은 Apache-2.0입니다. 글꼴은 SIL Open Font License 1.1인 Pretendard로 만들었습니다."
+foot_src = "이 페이지의 소스"
+foot_font = "글꼴 라이선스"
+
+[tags]
+new = "새로 씀"
+fork = "fork"
+open = "공개 소스"
+both = "공개 소스와 새로 쓴 것"
+
+[[layers]]
+name = "앱 프레임워크"
+text = "창, 버튼, 글자, 파일처럼 앱이 가장 먼저 부르는 것입니다. 그리기와 글자 배치는 AppKit에 함께 들어 있습니다."
+parts = [["AppKit", "fork"], ["UIKit", "new"], ["OpenSwiftUI", "fork"], ["Foundation", "both"]]
+[[layers]]
+name = "그래픽과 미디어"
+text = "GPU, 그림 파일, 소리와 영상입니다. Indium이 Metal의 자리를 맡아 Vulkan으로 그립니다."
+parts = [["Indium", "fork"], ["CoreImage", "new"], ["AVFoundation", "new"]]
+[[layers]]
+name = "창 서버"
+text = "모든 창의 자리와 순서를 알고, 창마다의 그림을 바깥 컴퓨터로 넘깁니다."
+parts = [["WindowServer", "new"]]
+[[layers]]
+name = "시스템 서비스"
+text = "뒤에서 도는 것을 켜고, 설정과 클립보드를 맡고, 어떤 앱이 어떤 파일을 여는지 압니다."
+parts = [["launchd", "both"], ["CoreServices", "both"]]
+[[layers]]
+name = "바탕"
+text = "동적 링커, C 라이브러리, Objective-C 런타임입니다. 모든 프로그램이 여기서 시작합니다."
+parts = [["Libsystem", "both"]]
+[[layers]]
+name = "XNU"
+text = "Apple이 공개한 소스로 만든 커널입니다. DSX가 컴퓨터의 프로세스 하나로 켭니다."
+parts = []
+
+[[steps]]
+state = "done"
+label = "끝남"
+name = "소스"
+text = "공개된 소스마다 버전을 하나로 고정했고, 스크립트가 받아서 확인합니다."
+[[steps]]
+state = "now"
+label = "지금"
+name = "바탕"
+text = "동적 링커, C 라이브러리, Objective-C 런타임이 x86_64용으로 끝까지 빌드됩니다. 실행해 본 것은 아직 없습니다."
+[[steps]]
+state = "next"
+label = "다음"
+name = "첫 프로그램"
+text = "launchd와 Foundation 위에서 도는, 창이 없는 프로그램입니다."
+[[steps]]
+state = "later"
+label = "나중"
+name = "창이 있는 macOS 앱"
+text = "AppKit, WindowServer, CoreServices를 만듭니다."
+[[steps]]
+state = "later"
+label = "나중"
+name = "iOS 앱"
+text = "UIKit과 OpenSwiftUI를 만들고, x86 컴퓨터에서 ARM 코드를 실행할 길을 마련합니다."
+[[steps]]
+state = "later"
+label = "마지막"
+name = "우리만의 데스크톱"
+text = "화면을 통째로 쓰고 싶은 사람을 위한 앱 목록, 막대, 파일 관리자입니다. 디자인은 직접 합니다."

@@ -1,0 +1,119 @@
+lang = "en"
+path = "/"
+other_lang = "ko"
+other_path = "/ko/"
+other_name = "한국어"
+title = "GalapagOS: a new island for apps built for macOS and iOS"
+description = "An early open-source project that puts the layers under macOS and iOS apps together again, on XNU. Independent, and not affiliated with Apple Inc."
+skip = "Skip to content"
+nav_label = "Main"
+nav_layers = "Layers"
+nav_goal = "The goal"
+nav_today = "Today"
+logo_alt = "GalapagOS logo: a finch sitting on an island"
+
+hero_h = "A new island for apps built for macOS and iOS."
+hero_p = "GalapagOS is an open-source project that puts the layers under those apps together again, on XNU, the kernel Apple publishes. The goal is to run them unchanged on Windows and Linux."
+hero_cta = "See it on GitHub"
+hero_more = "Where it is today"
+hero_note = "Early in development. No app runs yet.<br>An independent project, not affiliated with Apple Inc."
+
+layers_h = "What an app stands on."
+layers_p = "Under every app lie the frameworks it calls, the services they ask, and a kernel. What is published as source, GalapagOS takes. What is not, it writes anew. This is the plan, from the top down."
+
+same_h = "Same bird. Another island."
+same_p = "An app is bound to the names and the class layouts it was built with. So what is written anew has to match them in binary form too, and the app itself is not to change at all."
+same_alt = "The same finch flies from one island to another"
+
+zero_h = "Files of macOS inside."
+zero_p = "No file of macOS, no Apple SDK and no Apple font is used. Apple's published sources are fetched, each under its own licence."
+host_h = "The same on every host."
+host_p = "GalapagOS never calls the computer outside. The screen, sound, network and GPU are left to DSX."
+one_h = "One kernel at a time."
+one_p = "It is made for one version of XNU, which macOS, iPadOS and iOS share. The kernel of macOS 27 is not published yet."
+one_now = "Now"
+one_goal = "Goal"
+
+win_h = "Its windows, among yours."
+win_p = "The aim is no second desktop to switch to. An app opens from the start menu of your computer, and each of its windows is a window of your desktop."
+win_alt = "Drawing of a desktop with two windows, one of them of an app that runs on GalapagOS"
+win_cap = "A drawing of the goal, not a screenshot."
+win_a = "<strong>On Windows and Linux,</strong> <a href=\"https://github.com/thisisthepy/desktop-subsystem-for-everything\">DSX</a> is to run GalapagOS. DSX is a project of its own: it starts the real kernel as one process of the computer, without a virtual machine."
+win_b = "<strong>On a Mac,</strong> the apps are to use the frameworks the Mac already has, so GalapagOS is not needed there."
+
+today_h = "No app runs yet."
+today_p = "The lowest layer builds from start to finish. Running it comes next, then everything above it."
+today_asof = "As of December 30, 2026."
+
+end_h = "Built in the open."
+end_p = "Every part has a repository of its own. What is written here is under Apache-2.0, and forks keep the licence they came with."
+end_cta = "OpenGalapagOS on GitHub"
+end_more = "About DSX"
+
+foot_ind = "GalapagOS is an independent implementation. It is not affiliated with, endorsed by or sponsored by Apple Inc."
+foot_marks = "Apple, Mac, macOS, iOS and iPadOS are trademarks of Apple Inc., registered in the U.S. and other countries. iOS is a trademark or registered trademark of Cisco in the U.S. and other countries and is used under license. Windows is a trademark of the Microsoft group of companies. Linux is the registered trademark of Linus Torvalds in the U.S. and other countries. They are used here only to say what GalapagOS is compatible with."
+foot_lic = "The page and its drawings are under Apache-2.0. Its font is made from Pretendard, under the SIL Open Font License 1.1."
+foot_src = "Source of this page"
+foot_font = "Font licence"
+
+[tags]
+new = "new"
+fork = "fork"
+open = "published source"
+both = "published source and new"
+
+[[layers]]
+name = "App frameworks"
+text = "Buttons, menus, text and files: what an app calls first. AppKit brings drawing and text layout with it."
+parts = [["AppKit", "fork"], ["UIKit", "new"], ["OpenSwiftUI", "fork"], ["Foundation", "both"]]
+[[layers]]
+name = "Graphics and media"
+text = "The GPU, image files, sound and video. Indium stands in for Metal and draws with Vulkan."
+parts = [["Indium", "fork"], ["CoreImage", "new"], ["AVFoundation", "new"]]
+[[layers]]
+name = "Window server"
+text = "Knows every window, its place and its order, and hands the picture of each one to the host."
+parts = [["WindowServer", "new"]]
+[[layers]]
+name = "System services"
+text = "Starts what runs in the background, keeps settings and the clipboard, and knows which app opens which file."
+parts = [["launchd", "both"], ["CoreServices", "both"]]
+[[layers]]
+name = "The base"
+text = "The dynamic linker, the C library and the Objective-C runtime. Every program starts here."
+parts = [["Libsystem", "both"]]
+[[layers]]
+name = "XNU"
+text = "The kernel, from Apple's published source. DSX starts it as one process of the computer."
+parts = []
+
+[[steps]]
+state = "done"
+label = "Done"
+name = "Sources"
+text = "Every published source is pinned to one version, fetched and checked by script."
+[[steps]]
+state = "now"
+label = "Now"
+name = "The base"
+text = "The dynamic linker, the C library and the Objective-C runtime build to the end for x86_64. None of it has been run."
+[[steps]]
+state = "next"
+label = "Next"
+name = "First programs"
+text = "Programs without windows, on launchd and Foundation."
+[[steps]]
+state = "later"
+label = "Later"
+name = "macOS apps with windows"
+text = "AppKit, WindowServer and CoreServices."
+[[steps]]
+state = "later"
+label = "Later"
+name = "iOS apps"
+text = "UIKit and OpenSwiftUI, and a way to run ARM code on x86 computers."
+[[steps]]
+state = "later"
+label = "Last"
+name = "A desktop of its own"
+text = "For those who want the whole screen: an app list, bars and a file manager, in a design of our own."

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GalapagOS: a new island for apps built for macOS and iOS</title>
+<meta name="description" content="An early open-source project that puts the layers under macOS and iOS apps together again, on XNU. Independent, and not affiliated with Apple Inc.">
+<link rel="canonical" href="https://opengalapagos.github.io/">
+<link rel="alternate" hreflang="en" href="https://opengalapagos.github.io/">
+<link rel="alternate" hreflang="ko" href="https://opengalapagos.github.io/ko/">
+<link rel="alternate" hreflang="x-default" href="https://opengalapagos.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GalapagOS: a new island for apps built for macOS and iOS">
+<meta property="og:description" content="An early open-source project that puts the layers under macOS and iOS apps together again, on XNU. Independent, and not affiliated with Apple Inc.">
+<meta property="og:url" content="https://opengalapagos.github.io/">
+<meta property="og:image" content="https://opengalapagos.github.io/assets/share-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#07090f">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/logo-180.png" sizes="180x180" type="image/png">
+<link rel="preload" href="/assets/sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="fb" x1="0" y1="250" x2="0" y2="800" gradientUnits="userSpaceOnUse"><stop stop-color="#3f679f"/><stop offset="1" stop-color="#12214a"/></linearGradient>
+    <linearGradient id="fw" x1="0" y1="520" x2="0" y2="750" gradientUnits="userSpaceOnUse"><stop stop-color="#90a5c9"/><stop offset="1" stop-color="#4f669a"/></linearGradient>
+    <linearGradient id="fk" x1="0" y1="280" x2="0" y2="440" gradientUnits="userSpaceOnUse"><stop stop-color="#fffef8"/><stop offset="1" stop-color="#ffe3b0"/></linearGradient>
+    <linearGradient id="fj" x1="0" y1="420" x2="0" y2="500" gradientUnits="userSpaceOnUse"><stop stop-color="#ffcb7d"/><stop offset="1" stop-color="#e8984a"/></linearGradient>
+    <linearGradient id="fk2" x1="0" y1="280" x2="0" y2="440" gradientUnits="userSpaceOnUse"><stop stop-color="#ffd382"/><stop offset="1" stop-color="#ffb54e"/></linearGradient>
+    <linearGradient id="fj2" x1="0" y1="420" x2="0" y2="500" gradientUnits="userSpaceOnUse"><stop stop-color="#f5a04a"/><stop offset="1" stop-color="#d9772f"/></linearGradient>
+    <!-- the finch of the logo; "plain" has the beak that shows on white -->
+    <symbol id="finch" viewBox="118 240 765 567">
+      <path d="M330 640L158 742C138 756 140 784 164 790C236 806 320 790 400 740Z" fill="#14244f"/>
+      <path d="M684 430C752 416 818 418 858 434C832 486 766 506 692 496Z" fill="url(#fj)"/>
+      <path d="M672 280C774 284 852 340 874 432C816 420 750 424 680 440Z" fill="url(#fk)"/>
+      <path d="M226 706C300 560 420 476 474 366C508 292 556 250 622 250C706 250 756 314 756 390C756 452 738 482 744 540C754 694 650 800 498 800C384 800 278 780 226 706Z" fill="url(#fb)"/>
+      <path d="M214 728C290 598 394 520 490 520C576 520 606 582 584 640C552 722 432 760 214 728Z" fill="url(#fw)"/>
+      <circle cx="654" cy="362" r="31" fill="#fff"/>
+    </symbol>
+    <symbol id="finch-plain" viewBox="118 240 765 567">
+      <path d="M330 640L158 742C138 756 140 784 164 790C236 806 320 790 400 740Z" fill="#14244f"/>
+      <path d="M684 430C752 416 818 418 858 434C832 486 766 506 692 496Z" fill="url(#fj2)"/>
+      <path d="M672 280C774 284 852 340 874 432C816 420 750 424 680 440Z" fill="url(#fk2)"/>
+      <path d="M226 706C300 560 420 476 474 366C508 292 556 250 622 250C706 250 756 314 756 390C756 452 738 482 744 540C754 694 650 800 498 800C384 800 278 780 226 706Z" fill="url(#fb)"/>
+      <path d="M214 728C290 598 394 520 490 520C576 520 606 582 584 640C552 722 432 760 214 728Z" fill="url(#fw)"/>
+      <circle cx="654" cy="362" r="31" fill="#fff"/>
+    </symbol>
+    <symbol id="ghost" viewBox="118 240 765 567">
+      <path d="M330 640L158 742C138 756 140 784 164 790C236 806 320 790 400 740Z"/>
+      <path d="M684 430C752 416 818 418 858 434C832 486 766 506 692 496Z"/>
+      <path d="M672 280C774 284 852 340 874 432C816 420 750 424 680 440Z"/>
+      <path d="M226 706C300 560 420 476 474 366C508 292 556 250 622 250C706 250 756 314 756 390C756 452 738 482 744 540C754 694 650 800 498 800C384 800 278 780 226 706Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <nav aria-label="Main">
+    <a class="brand" href="/"><img src="/assets/logo.svg" width="30" height="30" alt="">GalapagOS</a>
+    <a class="sect" href="#layers">Layers</a>
+    <a class="sect" href="#windows">The goal</a>
+    <a class="sect" href="#today">Today</a>
+    <a class="lang" href="/ko/" lang="ko" hreflang="ko">한국어</a>
+    <a class="pill small" href="https://github.com/OpenGalapagOS">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>A new island for apps built for macOS and iOS.</h1>
+    <p class="lead">GalapagOS is an open-source project that puts the layers under those apps together again, on XNU, the kernel Apple publishes. The goal is to run them unchanged on Windows and Linux.</p>
+    <p class="actions"><a class="pill" href="https://github.com/OpenGalapagOS/GalapagOS">See it on GitHub</a><a class="more" href="#today">Where it is today</a></p>
+    <p class="note">Early in development. No app runs yet.<br>An independent project, not affiliated with Apple Inc.</p>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <div class="sun"></div>
+    <svg class="bird"><use href="#finch"/></svg>
+    <svg class="hill" viewBox="0 0 1440 200" preserveAspectRatio="none"><path d="M0 120C380 0 1060 0 1440 120V200H0Z"/></svg>
+  </div>
+</section>
+
+<section id="layers" class="layers">
+  <div class="layers-head wrap">
+    <h2>What an app stands on.</h2>
+    <p class="lead">Under every app lie the frameworks it calls, the services they ask, and a kernel. What is published as source, GalapagOS takes. What is not, it writes anew. This is the plan, from the top down.</p>
+  </div>
+  <ol>
+    <li class="layer l1">
+      <svg class="edge" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C300 10 520 70 800 40S1250 10 1440 50V90H0Z"/></svg>
+      <div class="wrap rise">
+        <h3>App frameworks</h3>
+        <div><p>Buttons, menus, text and files: what an app calls first. AppKit brings drawing and text layout with it.</p><ul><li><a href="https://github.com/OpenGalapagOS/darling-cocotron">AppKit<small>fork</small></a></li><li><a href="https://github.com/OpenGalapagOS/UIKit">UIKit<small>new</small></a></li><li><a href="https://github.com/OpenGalapagOS/OpenSwiftUI">OpenSwiftUI<small>fork</small></a></li><li><a href="https://github.com/OpenGalapagOS/Foundation">Foundation<small>published source and new</small></a></li></ul></div>
+      </div>
+    </li>
+    <li class="layer l2">
+      <svg class="edge" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C260 70 560 10 860 34S1280 74 1440 28V90H0Z"/></svg>
+      <div class="wrap rise">
+        <h3>Graphics and media</h3>
+        <div><p>The GPU, image files, sound and video. Indium stands in for Metal and draws with Vulkan.</p><ul><li><a href="https://github.com/OpenGalapagOS/Indium">Indium<small>fork</small></a></li><li><a href="https://github.com/OpenGalapagOS/CoreImage">CoreImage<small>new</small></a></li><li><a href="https://github.com/OpenGalapagOS/AVFoundation">AVFoundation<small>new</small></a></li></ul></div>
+      </div>
+    </li>
+    <li class="layer l3">
+      <svg class="edge" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 56C340 20 620 66 900 50S1240 8 1440 40V90H0Z"/></svg>
+      <div class="wrap rise">
+        <h3>Window server</h3>
+        <div><p>Knows every window, its place and its order, and hands the picture of each one to the host.</p><ul><li><a href="https://github.com/OpenGalapagOS/WindowServer">WindowServer<small>new</small></a></li></ul></div>
+      </div>
+    </li>
+    <li class="layer l4">
+      <svg class="edge" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26C240 60 600 60 820 30S1260 30 1440 58V90H0Z"/></svg>
+      <div class="wrap rise">
+        <h3>System services</h3>
+        <div><p>Starts what runs in the background, keeps settings and the clipboard, and knows which app opens which file.</p><ul><li><a href="https://github.com/OpenGalapagOS/launchd">launchd<small>published source and new</small></a></li><li><a href="https://github.com/OpenGalapagOS/CoreServices">CoreServices<small>published source and new</small></a></li></ul></div>
+      </div>
+    </li>
+    <li class="layer l5">
+      <svg class="edge" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C320 74 540 14 880 30S1300 66 1440 34V90H0Z"/></svg>
+      <div class="wrap rise">
+        <h3>The base</h3>
+        <div><p>The dynamic linker, the C library and the Objective-C runtime. Every program starts here.</p><ul><li><a href="https://github.com/OpenGalapagOS/Libsystem">Libsystem<small>published source and new</small></a></li></ul></div>
+      </div>
+    </li>
+    <li class="layer l6">
+      <svg class="edge" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C280 8 640 64 940 56S1290 22 1440 46V90H0Z"/></svg>
+      <div class="wrap rise">
+        <h3>XNU</h3>
+        <div><p>The kernel, from Apple's published source. DSX starts it as one process of the computer.</p></div>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section class="same">
+  <div class="wrap center rise">
+    <h2>Same bird. Another island.</h2>
+    <p class="lead">An app is bound to the names and the class layouts it was built with. So what is written anew has to match them in binary form too, and the app itself is not to change at all.</p>
+  </div>
+  <figure class="hop wrap" data-play>
+    <svg viewBox="0 0 1000 334" role="img" aria-label="The same finch flies from one island to another">
+      <path class="arc" d="M255 128C340 10 660 10 745 128"/>
+      <path class="isle a" d="M40 330C120 270 180 252 250 252S400 270 470 330Z"/>
+      <path class="isle b" d="M530 330C610 270 680 252 750 252S900 270 960 330Z"/>
+      <use class="ghost" href="#ghost" x="150" y="118" width="200" height="148"/>
+      <g class="flyer"><use href="#finch-plain" x="650" y="118" width="200" height="148"/></g>
+      <path class="isle a" d="M40 330C120 270 180 252 250 252S400 270 470 330Z"/>
+      <path class="isle b" d="M530 330C610 270 680 252 750 252S900 270 960 330Z"/>
+      <path class="sea" d="M0 330H1000"/>
+    </svg>
+    <figcaption><span>macOS</span><span>GalapagOS</span></figcaption>
+  </figure>
+</section>
+
+<section class="tiles">
+  <div class="wrap grid">
+    <article class="tile zero rise">
+      <p class="big">0</p>
+      <h3>Files of macOS inside.</h3>
+      <p>No file of macOS, no Apple SDK and no Apple font is used. Apple's published sources are fetched, each under its own licence.</p>
+    </article>
+    <article class="tile host rise">
+      <h3>The same on every host.</h3>
+      <p>GalapagOS never calls the computer outside. The screen, sound, network and GPU are left to DSX.</p>
+      <svg viewBox="0 0 420 170" aria-hidden="true">
+        <rect class="box" x="10" y="18" width="164" height="134" rx="22"/><text x="92" y="92">GalapagOS</text>
+        <path class="wire" d="M174 85H246"/>
+        <rect class="box fill" x="246" y="18" width="164" height="134" rx="22"/><text class="inv" x="328" y="92">DSX</text>
+      </svg>
+    </article>
+    <article class="tile one rise">
+      <h3>One kernel at a time.</h3>
+      <p>It is made for one version of XNU, which macOS, iPadOS and iOS share. The kernel of macOS 27 is not published yet.</p>
+      <dl><div><dt>Now</dt><dd>macOS 26.5</dd></div><div><dt>Goal</dt><dd>macOS 27</dd></div></dl>
+    </article>
+  </div>
+</section>
+
+<section id="windows" class="windows">
+  <div class="wrap center rise">
+    <h2>Its windows, among yours.</h2>
+    <p class="lead">The aim is no second desktop to switch to. An app opens from the start menu of your computer, and each of its windows is a window of your desktop.</p>
+  </div>
+  <figure class="wrap rise">
+    <div class="desk" role="img" aria-label="Drawing of a desktop with two windows, one of them of an app that runs on GalapagOS">
+      <div class="win w1"><div class="bar"><b></b><i></i><i></i></div><div class="doc"><u></u><u></u><u></u><u></u><u></u></div></div>
+      <div class="win w2"><div class="bar"><b></b><i></i><i></i></div><div class="pic"><div class="sun"></div><svg class="bird"><use href="#finch"/></svg><svg class="hill" viewBox="0 0 1440 200" preserveAspectRatio="none"><path d="M0 120C380 0 1060 0 1440 120V200H0Z"/></svg></div></div>
+      <div class="shelf"><i></i><i></i><i class="on"></i><i></i></div>
+    </div>
+    <figcaption>A drawing of the goal, not a screenshot.</figcaption>
+  </figure>
+  <div class="wrap duo rise">
+    <p><strong>On Windows and Linux,</strong> <a href="https://github.com/thisisthepy/desktop-subsystem-for-everything">DSX</a> is to run GalapagOS. DSX is a project of its own: it starts the real kernel as one process of the computer, without a virtual machine.</p>
+    <p><strong>On a Mac,</strong> the apps are to use the frameworks the Mac already has, so GalapagOS is not needed there.</p>
+  </div>
+</section>
+
+<section id="today" class="today">
+  <div class="wrap">
+    <div class="rise">
+      <h2>No app runs yet.</h2>
+      <p class="lead">The lowest layer builds from start to finish. Running it comes next, then everything above it.</p>
+    </div>
+    <ol class="steps">
+      <li class="done rise"><span>Done</span><h3>Sources</h3><p>Every published source is pinned to one version, fetched and checked by script.</p></li>
+      <li class="now rise"><span>Now</span><h3>The base</h3><p>The dynamic linker, the C library and the Objective-C runtime build to the end for x86_64. None of it has been run.</p></li>
+      <li class="next rise"><span>Next</span><h3>First programs</h3><p>Programs without windows, on launchd and Foundation.</p></li>
+      <li class="later rise"><span>Later</span><h3>macOS apps with windows</h3><p>AppKit, WindowServer and CoreServices.</p></li>
+      <li class="later rise"><span>Later</span><h3>iOS apps</h3><p>UIKit and OpenSwiftUI, and a way to run ARM code on x86 computers.</p></li>
+      <li class="later rise"><span>Last</span><h3>A desktop of its own</h3><p>For those who want the whole screen: an app list, bars and a file manager, in a design of our own.</p></li>
+    </ol>
+    <p class="asof">As of December 30, 2026.</p>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap center rise">
+    <img src="/assets/logo.svg" width="148" height="148" alt="GalapagOS logo: a finch sitting on an island">
+    <h2>Built in the open.</h2>
+    <p class="lead">Every part has a repository of its own. What is written here is under Apache-2.0, and forks keep the licence they came with.</p>
+    <p class="actions"><a class="pill" href="https://github.com/OpenGalapagOS">OpenGalapagOS on GitHub</a><a class="more" href="https://github.com/thisisthepy/desktop-subsystem-for-everything">About DSX</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>GalapagOS is an independent implementation. It is not affiliated with, endorsed by or sponsored by Apple Inc.</strong></p>
+    <p>Apple, Mac, macOS, iOS and iPadOS are trademarks of Apple Inc., registered in the U.S. and other countries. iOS is a trademark or registered trademark of Cisco in the U.S. and other countries and is used under license. Windows is a trademark of the Microsoft group of companies. Linux is the registered trademark of Linus Torvalds in the U.S. and other countries. They are used here only to say what GalapagOS is compatible with.</p>
+    <p>The page and its drawings are under Apache-2.0. Its font is made from Pretendard, under the SIL Open Font License 1.1.</p>
+    <p class="foot-links"><a href="https://github.com/OpenGalapagOS">GitHub</a><a href="https://github.com/OpenGalapagOS/OpenGalapagOS.github.io">Source of this page</a><a href="/assets/OFL.txt">Font licence</a><a href="/ko/" lang="ko">한국어</a></p>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
