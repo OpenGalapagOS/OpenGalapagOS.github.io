@@ -15,8 +15,6 @@ PAGES = {"en": ROOT / "index.html", "ko": ROOT / "ko/index.html"}
 FONT = ROOT / "assets/sans.woff2"
 FAMILY = "OpenGalapagOS Sans"  # Pretendard's licence reserves its name for the unchanged font
 ORG = "https://github.com/OpenGalapagOS/"
-# The fork of AppKit is to be renamed. GitHub sends the old name on to the new one, and not the other way.
-REPOSITORIES = {"AppKit": "darling-cocotron"}
 EDGES = [
     "M0 60C300 10 520 70 800 40S1250 10 1440 50V90H0Z",
     "M0 30C260 70 560 10 860 34S1280 74 1440 28V90H0Z",
@@ -29,7 +27,7 @@ EDGES = [
 
 def layer(n, item, tags):
     parts = "".join(
-        f'<li><a href="{ORG}{REPOSITORIES.get(name, name)}">{name}<small>{tags[kind]}</small></a></li>' for name, kind in item["parts"]
+        f'<li><a href="{ORG}{name}">{name}<small>{tags[kind]}</small></a></li>' for name, kind in item["parts"]
     )
     return f"""    <li class="layer l{n + 1}">
       <svg class="edge" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="{EDGES[n]}"/></svg>
